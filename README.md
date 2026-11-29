@@ -26,6 +26,7 @@
 </p>
 
 <p>
+  <a href="#research-video">Video</a> ·
   <a href="#overview">Overview</a> ·
   <a href="#method">Method</a> ·
   <a href="#results">Results</a> ·
@@ -35,6 +36,14 @@
 </p>
 
 </div>
+
+## Research video
+
+This 52-second film shows how WING separates head motion from hand–object interaction and uses spectral guidance to control a dual-arm robot across four real-world tasks.
+
+https://github.com/user-attachments/assets/dfcf2ba5-b7d2-426b-b584-d50af6762992
+
+<sub>The film illustrates a 16-step DCT. The <a href="configs/model/wing.yaml">released policy</a> retains four modes over eight steps. Opening footage adapted from <a href="https://assembly-101.github.io/">Assembly101</a> (Sener et al., CVPR 2022) under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.</sub>
 
 ## Overview
 
