@@ -39,7 +39,7 @@
 
 ## Research video
 
-https://github.com/user-attachments/assets/dfcf2ba5-b7d2-426b-b584-d50af6762992
+https://github.com/user-attachments/assets/9de3c3f6-ba3b-435f-965f-1e338d4ed4ad
 
 ## Overview
 
