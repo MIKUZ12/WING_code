@@ -159,12 +159,12 @@ Browse all weights on [Hugging Face](https://huggingface.co/Jam1e3/WING_model/tr
 or select a download below. The first column links to the relevant guide.
 
 | Model | Download | Size |
-| --- | --- | ---: |
-| [Stage-I spectral planner](docs/training.md#stage-i-checkpoint) | [step_060000.pt](https://huggingface.co/Jam1e3/WING_model/resolve/main/wing_pretrain/step_060000.pt?download=true) | 12.10 GB |
-| [WING-LAM RGB student](docs/lam.md) | [student179h_invariance_w1_seed20260722.pt](https://huggingface.co/Jam1e3/WING_model/resolve/main/wing_lam/student179h_invariance_w1_seed20260722.pt?download=true) | 2.16 GB |
-| [LIBERO](docs/libero.md) | [step_040000.pt](https://huggingface.co/Jam1e3/WING_model/resolve/main/wing-libero/step_040000.pt?download=true) · [dataset_stats.json](https://huggingface.co/Jam1e3/WING_model/resolve/main/wing-libero/dataset_stats.json?download=true) | 12.10 GB |
-| [RoboTwin 2.0](docs/robotwin.md) | [step_080000](https://huggingface.co/Jam1e3/WING_model/tree/main/wing-robotwin/step_080000_parts) · [color_jitter_strong](https://huggingface.co/Jam1e3/WING_model/tree/main/wing-robotwin/color_jitter_strong_parts) | 12.10 GB each |
-| [RoboCasa–GR1](docs/robocasa.md) | [step_200000.pt](https://huggingface.co/Jam1e3/WING_model/resolve/main/wing-robocasa/step_200000.pt?download=true) | 12.10 GB |
+| --- | :---: | ---: |
+| [Stage-I spectral planner](docs/training.md#stage-i-checkpoint) | [Link](https://huggingface.co/Jam1e3/WING_model/resolve/main/wing_pretrain/step_060000.pt?download=true) | 12.10 GB |
+| [WING-LAM RGB student](docs/lam.md) | [Link](https://huggingface.co/Jam1e3/WING_model/resolve/main/wing_lam/student179h_invariance_w1_seed20260722.pt?download=true) | 2.16 GB |
+| [LIBERO](docs/libero.md) | [Link](https://huggingface.co/Jam1e3/WING_model/tree/main/wing-libero) | 12.10 GB |
+| [RoboTwin 2.0](docs/robotwin.md) | [Link](https://huggingface.co/Jam1e3/WING_model/tree/main/wing-robotwin) | 12.10 GB each |
+| [RoboCasa–GR1](docs/robocasa.md) | [Link](https://huggingface.co/Jam1e3/WING_model/resolve/main/wing-robocasa/step_200000.pt?download=true) | 12.10 GB |
 
 For **RoboTwin 2.0**, choose one of the two variants and
 [assemble and verify its three parts](docs/checkpoints.md#robotwin-20)
