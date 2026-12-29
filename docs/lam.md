@@ -3,8 +3,8 @@
 WING-LAM learns camera and interaction latent factors from two RGB frames,
 dense point tracks, and hand masks. The RGB-only student produces interaction
 latents without trackers or masks and is required by the documented policy
-target-extraction flow. Download placeholders are listed in the
-[checkpoint guide](checkpoints.md).
+target-extraction flow. [Download the pretrained RGB student](checkpoints.md#training-weights)
+or follow the steps below to train one.
 
 ## Python dependencies
 

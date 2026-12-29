@@ -22,8 +22,8 @@ export CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 
 ## WING-LAM preparation
 
-Follow `docs/lam.md` for WING-LAM training and RGB-student export. Simulator
-cache generation below consumes the resulting RGB-student checkpoint.
+[Download the RGB student](checkpoints.md#training-weights) or
+[train and export your own](lam.md) for simulator cache generation.
 
 Set the source LAM and trained student paths before following a simulator guide:
 
@@ -36,8 +36,8 @@ export WING_LAM_STUDENT="$PWD/outputs/wing_lam_rgb_student.pt"
 
 Stage-II training requires an existing WING planner checkpoint. Stage-I human
 video training data and recipes are not distributed in this minimal release.
-The planner download is currently a publication placeholder. Once weights are
-available, set `PHASE1_SPECTRAL_CHECKPOINT` to the local planner file.
+[Download the planner](checkpoints.md#training-weights) and set
+`PHASE1_SPECTRAL_CHECKPOINT` to the local file.
 
 ```bash
 export PHASE1_SPECTRAL_CHECKPOINT="$PWD/checkpoints/wing_stage1.pt"

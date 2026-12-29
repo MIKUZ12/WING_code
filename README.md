@@ -15,7 +15,7 @@
 <p>
   <a href="https://mikuz12.github.io/wing/"><img src="https://img.shields.io/badge/Project_Page-0F766E?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="Project page"></a>
   <a href="https://arxiv.org/abs/2610.03607"><img src="https://img.shields.io/badge/arXiv-2610.03607-B31B1B?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white" alt="Paper on arXiv"></a>
-  <a href="#checkpoints"><img src="https://img.shields.io/badge/Checkpoints-Pending-FCD022?style=for-the-badge&amp;logo=huggingface&amp;logoColor=black" alt="Checkpoints — publication pending"></a>
+  <a href="https://huggingface.co/Jam1e3/WING_model"><img src="https://img.shields.io/badge/Hugging_Face-Checkpoints-FCD022?style=for-the-badge&amp;logo=huggingface&amp;logoColor=FCD022" alt="WING checkpoints on Hugging Face"></a>
   <a href="#documentation"><img src="https://img.shields.io/badge/Documentation-475569?style=for-the-badge&amp;logo=readthedocs&amp;logoColor=white" alt="Documentation"></a>
 </p>
 
@@ -84,21 +84,18 @@ Average success rates reported in the paper:
 | **RoboTwin 2.0** | Clean and randomized average | **93.80%** |
 | **RoboCasa–GR1** | 24-task tabletop average | **57.7%** |
 
-These are paper results, not measurements from the environment checks in this
-repository. See the [project page](https://mikuz12.github.io/wing/) for comparisons
-and videos. Released checkpoint-to-result mappings are pending.
+See the [project page](https://mikuz12.github.io/wing/) for comparisons and
+videos. This release does not include per-checkpoint evaluation results.
 
 ## Release Status
 
 - [x] WING-LAM teacher training, RGB student distillation, and data preparation
 - [x] Robot-policy training and evaluation for LIBERO, RoboTwin 2.0, and RoboCasa–GR1
 - [x] Real-robot deployment code and documentation
-- [ ] Public checkpoint download links and checkpoint-to-result mappings
+- [x] [Stage-I planner, WING-LAM RGB student, and policy weights for all three benchmarks](#checkpoints)
 
-> **Weights and data:** Checkpoint links are currently publication placeholders.
-> Stage-II training requires a Stage-I planner checkpoint; the Stage-I
-> human-video training recipe and dataset are not included. Simulators,
-> datasets, and pretrained weights must be obtained separately.
+This release excludes the Stage-I human-video dataset and training recipe,
+the WING-LAM teacher weights, and the real-robot policy weights.
 
 ## Quick Start
 
@@ -139,9 +136,8 @@ verification and the distributed training settings.
 
 ### Prepare assets and train
 
-Once checkpoints and data are available:
-
-1. Prepare the assets in the [checkpoint guide](docs/checkpoints.md).
+1. Download the [Stage-I planner and RGB student](docs/checkpoints.md#training-weights)
+   and [initialize ActionDiT](docs/training.md#stage-i-checkpoint) for your benchmark.
 2. Build dataset statistics, text/VAE caches, and WING-LAM targets using the
    matching benchmark guide below.
 3. Train or evaluate with the matching task, camera layout, action dimension,
@@ -159,23 +155,25 @@ NUM_GPUS=8 bash scripts/train.sh task=libero \
 
 ## Checkpoints
 
-The download fields are explicit publication placeholders, not working URLs.
-Replace each `TODO` with its public download link when the asset is released.
+Browse all weights on [Hugging Face](https://huggingface.co/Jam1e3/WING_model/tree/main)
+or select a download below. The first column links to the relevant guide.
 
-| Asset | Download placeholder | Used for |
-| --- | --- | --- |
-| WING Stage-I planner | `TODO: WING_STAGE1_URL` | Initializing Stage-II policy training |
-| WING-LAM teacher | `TODO: WING_LAM_TEACHER_URL` | Student distillation and motion decoding |
-| WING-LAM RGB student | `TODO: WING_LAM_STUDENT_URL` | Extracting spectral training targets |
-| WING LIBERO policy bundle | `TODO: WING_LIBERO_URL` | LIBERO evaluation |
-| WING RoboTwin policy bundle | `TODO: WING_ROBOTWIN_URL` | RoboTwin evaluation |
-| WING RoboCasa policy bundle | `TODO: WING_ROBOCASA_URL` | RoboCasa evaluation |
-| WING real-robot policy bundle | `TODO: WING_REAL_ROBOT_URL` | Matching hardware deployment |
+| Model | Download | Size |
+| --- | --- | ---: |
+| [Stage-I spectral planner](docs/training.md#stage-i-checkpoint) | [step_060000.pt](https://huggingface.co/Jam1e3/WING_model/resolve/main/wing_pretrain/step_060000.pt?download=true) | 12.10 GB |
+| [WING-LAM RGB student](docs/lam.md) | [student179h_invariance_w1_seed20260722.pt](https://huggingface.co/Jam1e3/WING_model/resolve/main/wing_lam/student179h_invariance_w1_seed20260722.pt?download=true) | 2.16 GB |
+| [LIBERO](docs/libero.md) | [step_040000.pt](https://huggingface.co/Jam1e3/WING_model/resolve/main/wing-libero/step_040000.pt?download=true) · [dataset_stats.json](https://huggingface.co/Jam1e3/WING_model/resolve/main/wing-libero/dataset_stats.json?download=true) | 12.10 GB |
+| [RoboTwin 2.0](docs/robotwin.md) | [step_080000](https://huggingface.co/Jam1e3/WING_model/tree/main/wing-robotwin/step_080000_parts) · [color_jitter_strong](https://huggingface.co/Jam1e3/WING_model/tree/main/wing-robotwin/color_jitter_strong_parts) | 12.10 GB each |
+| [RoboCasa–GR1](docs/robocasa.md) | [step_200000.pt](https://huggingface.co/Jam1e3/WING_model/resolve/main/wing-robocasa/step_200000.pt?download=true) | 12.10 GB |
 
-Each policy bundle must include its resolved training config, dataset
-normalization JSON, spectral normalization statistics, and camera/action
-specification. The Wan backbone and source LAM checkpoint are separate assets.
-See [asset layout and loading requirements](docs/checkpoints.md).
+For **RoboTwin 2.0**, choose one of the two variants and
+[assemble and verify its three parts](docs/checkpoints.md#robotwin-20)
+before loading the checkpoint.
+
+For **evaluation**, each policy needs its training configuration, dataset
+statistics, and spectral statistics. The release includes dataset statistics
+for LIBERO only. See the [checkpoint guide](docs/checkpoints.md) for download
+commands and the additional files to prepare.
 
 ## Documentation
 
@@ -183,7 +181,7 @@ See [asset layout and loading requirements](docs/checkpoints.md).
 | --- | --- |
 | [Installation](docs/installation.md) | Conda/venv setup, CUDA, video decoding, troubleshooting |
 | [Environment and resources](docs/environment.md) | Verified software, hardware planning, test limits |
-| [Checkpoints](docs/checkpoints.md) | Download placeholders, asset layout, metadata requirements |
+| [Checkpoints](docs/checkpoints.md) | Download commands, RoboTwin assembly, required inference assets |
 | [Configuration](docs/configuration.md) | Model, data, and task configuration |
 | [Policy training](docs/training.md) | WING-LAM assets, Stage-I initialization, resume |
 | [LIBERO](docs/libero.md) | Data preparation, training, evaluation |

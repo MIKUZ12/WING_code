@@ -119,8 +119,8 @@ To use previously downloaded components without network downloads, set
 corresponding model-ID subdirectories. A policy checkpoint alone does not contain
 the VAE/text assets needed by every inference configuration. Supply action-DiT
 initialization and WING-LAM/plan normalization assets where the training recipe
-requires them. See [checkpoints and download placeholders](checkpoints.md).
-Neither pretrained weights nor dataset assets are bundled.
+requires them. See [checkpoint downloads and required assets](checkpoints.md).
+Download pretrained weights and datasets separately from the code.
 
 ## Separate environments
 
